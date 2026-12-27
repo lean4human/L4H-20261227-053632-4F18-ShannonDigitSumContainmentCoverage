@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-053632-4F18-ShannonDigitSumContainmentCoverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1236405c312e6ba5438e51c0c4a1f83400cd31741a916e2485ff374d975b1aa5",
+      "source": {
+        "revision": "8f5a07d97d5a6a60f9420416cc05e480f96db903",
+        "path": "README.md",
+        "sha256": "1df989d0c12de6920dac2506f76996357e631ceeed4e197d54ae9a7d01356166",
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A368347, revision ten, lines five and six, the selection rule and the question of eventual occurrence of all positive numbers.",
+        "prior_credit": "Scott R. Shannon asked this in his December 2023 entry. His numerical observations concern the first fifty thousand terms."
+      },
+      "reading": {
+        "en": {
+          "statement": "In Shannon’s sequence formed by choosing the least unused positive integer containing every digit of the preceding sum, does each positive integer $m$ occur as $a(n)$ for some $n\\ge1$?",
+          "title": "Does Shannon’s sequence covering the digits of each preceding sum contain every positive integer?",
+          "value": "Decide whether every positive integer eventually enters the sequence. Indefinite continuation alone leaves the range unknown."
+        },
+        "zh": {
+          "statement": "Shannon 从 $1$ 开始，每步选取含有此前各项之和中所有不同数字的最小未用正整数。是否对每个正整数 $m$ 都存在整数 $n\\ge1$ 使得 $a(n)=m$？",
+          "title": "Shannon 按此前各项之和的数位选数，能取遍正整数吗？",
+          "value": "判断每个正整数最终能否进入数列。每一步都能选到新项这一事实还不能确定值域。"
+        }
+      }
+    }
+  }
 }
