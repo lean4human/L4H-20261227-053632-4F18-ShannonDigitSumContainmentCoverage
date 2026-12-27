@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index zero branch is empty and lies outside the source sequence.",
+      "clause": "seed",
+      "conclusion": "Reading the head of that singleton produces the exact first term one.",
+      "definitions": "The prefix at index one is the singleton list containing the natural number one.",
+      "dependencies": "This clause uses only natural indexing and the list constructors.",
+      "hypotheses": "This clause requires no running sum or digit comparison at the initial index.",
+      "nonvacuity": "The singleton list supplies an actual first term from which recursion starts.",
+      "quantifiers": "The defining seed fixes the one term at positive index one.",
+      "scope_and_credit": "The seed is specified directly in the first clause of Shannon's definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first recursive step uses the singleton list containing one.",
+      "clause": "step",
+      "conclusion": "The next chosen value extends exactly one previous prefix at each recursive step.",
+      "definitions": "The recursive branch uses the prefix at the immediately preceding index.",
+      "dependencies": "This recursion uses the smaller natural index and the finite-list choice function.",
+      "hypotheses": "The domain excludes index zero and the independent one-term seed branch.",
+      "nonvacuity": "The predecessor index is positive, and the sum remains positive by induction.",
+      "quantifiers": "Every natural index greater than one is of the form two plus a natural number.",
+      "scope_and_credit": "The later-index boundary directly encodes the defining source sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard excludes zero and permits one when one is eligible and not used.",
+      "clause": "least",
+      "conclusion": "Membership gives eligibility, and minimality compares with every other eligible value.",
+      "definitions": "The natural-number infimum of the nonempty eligible set gives its least element.",
+      "dependencies": "Lean independently verified membership and minimality using the natural infimum lemmas.",
+      "hypotheses": "The set requires positivity, absence from the prefix and inclusion of the needed digits.",
+      "nonvacuity": "Appending enough zeros to the positive sum gives an unused value larger than the sum.",
+      "quantifiers": "Candidates range over all positive naturals, with no cutoff at a table maximum.",
+      "scope_and_credit": "The minimum is the source rule; the numerical appendix imposes no further bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the second position the unused test excludes the seed value one.",
+      "clause": "unused",
+      "conclusion": "Every choice differs from every value in the prior prefix.",
+      "definitions": "List nonmembership compares candidate values, with no dependence on their order.",
+      "dependencies": "The unused condition is an explicit conjunct of the verified least choice.",
+      "hypotheses": "The test uses the same prefix whose entries are added in the digit condition.",
+      "nonvacuity": "An eligible candidate beyond the sum necessarily lies beyond all earlier values.",
+      "quantifiers": "The membership test covers every earlier index through the finite stored prefix.",
+      "scope_and_credit": "Shannon's wording has not yet appeared means absence from the full prefix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the second choice this sum is one; at the third it is eleven.",
+      "clause": "sum",
+      "conclusion": "The exact running sum is the input of the decimal membership filter.",
+      "definitions": "The list sum is unchanged by storing the earlier entries in reverse order.",
+      "dependencies": "Finite-list addition and prefix recursion suffice to define this running sum.",
+      "hypotheses": "The prior prefix is positive in length and includes the fixed positive seed.",
+      "nonvacuity": "Lean verifies strict positivity of every sum used in the recursive branch.",
+      "quantifiers": "The sum ranges over all and only source indices smaller than the new positive index.",
+      "scope_and_credit": "The source sums all previous terms, unlike the adjacent-term cross-references.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero inside the decimal expansion is an ordinary required digit.",
+      "clause": "digits",
+      "conclusion": "Every required digit occurs in the candidate; repeats and additional digits are allowed.",
+      "definitions": "The Mathlib base-ten digit list gives the ordinary expansion in reverse order.",
+      "dependencies": "The pinned Mathlib definition and decimal multiplication lemma justify the digit interpretation.",
+      "hypotheses": "Positive inputs rule out the empty digit representation used for zero.",
+      "nonvacuity": "Appending zeros leaves all original digits present, giving eligible candidates.",
+      "quantifiers": "The universal membership condition ranges over each digit in the decimal list of the sum.",
+      "scope_and_credit": "The digit inclusion here follows Shannon's definition and differs from disjoint digits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the least unused number containing one is ten.",
+      "clause": "insert",
+      "conclusion": "The head therefore recovers the source term for each positive index.",
+      "definitions": "Prepending gives the representation with newest entry at the head.",
+      "dependencies": "List cons and head leave the preceding list's membership and sum available for later steps.",
+      "hypotheses": "The inserted natural is the minimum selected from the exact previous list.",
+      "nonvacuity": "The verified least-choice lemma prevents an empty admissible set.",
+      "quantifiers": "The recurrence inserts one value at every newly defined positive index after the seed.",
+      "scope_and_credit": "Newest-first storage is an implementation choice for Shannon's forward recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One belongs to the domain and appears at the first source index.",
+      "clause": "domain",
+      "conclusion": "Full coverage requires an occurrence for each such value, including three.",
+      "definitions": "A requested value is a positive natural, independently of its decimal length.",
+      "dependencies": "The natural order and the exact sequence term suffice to express this domain.",
+      "hypotheses": "The sole guard on the requested value is positivity.",
+      "nonvacuity": "The domain includes all positive integers and is not restricted to observed terms.",
+      "quantifiers": "The final universal quantifier covers every natural number at least one.",
+      "scope_and_credit": "The quantifier matches the source's open question about all positive numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no ceiling on the possible index, including fifty thousand.",
+      "clause": "occurs",
+      "conclusion": "The existence of an occurrence remains the unknown conclusion of the original question.",
+      "definitions": "Occurrence means that the head of the prefix at that index equals the requested value.",
+      "dependencies": "The equation uses the exact term definition and no assumed coverage lemma.",
+      "hypotheses": "The condition on the index excludes the default head of the empty prefix.",
+      "nonvacuity": "The recurrence produces values at every positive index, so this uses a genuinely total sequence.",
+      "quantifiers": "For each requested value the conclusion asks for some positive natural index.",
+      "scope_and_credit": "The finite observations in Shannon's comment supply no answer at arbitrary indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b304fb6d820dd6d0a0c2cbc0e8e6cde46f1c0ec2d9c0b563ac57a7dbd7b3dc63",
+  "repository": "lean4human/L4H-20261227-053632-4F18-ShannonDigitSumContainmentCoverage",
+  "reviewer_operation": "site-review-9zM7Y_am8eA0C0TAXdIMiOPEljtuEOvXl1u87lIvZoE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Decoded and compared the full fixed fourteen-line entry, its referenced table, the English and Chinese point with assumptions, and the complete Lean declaration. The positive seed and later minimum rule define the full sequence. The proposed target asks the exact unbounded coverage question from line six. Lean independently checks least-choice existence and minimality for the initial and later cases with positive sum. The ordered prefix, finite maximum and sample terms are supporting data.",
+  "source_digest": "1df989d0c12de6920dac2506f76996357e631ceeed4e197d54ae9a7d01356166",
+  "target_id": "proposition"
+}

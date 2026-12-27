@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1236405c312e6ba5438e51c0c4a1f83400cd31741a916e2485ff374d975b1aa5",
-      "source": {
-        "revision": "8f5a07d97d5a6a60f9420416cc05e480f96db903",
-        "path": "README.md",
-        "sha256": "1df989d0c12de6920dac2506f76996357e631ceeed4e197d54ae9a7d01356166",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A368347, revision ten, lines five and six, the selection rule and the question of eventual occurrence of all positive numbers.",
-        "prior_credit": "Scott R. Shannon asked this in his December 2023 entry. His numerical observations concern the first fifty thousand terms."
-      },
       "reading": {
         "en": {
           "statement": "In Shannon’s sequence formed by choosing the least unused positive integer containing every digit of the preceding sum, does each positive integer $m$ occur as $a(n)$ for some $n\\ge1$?",
@@ -35,7 +23,43 @@
           "title": "Shannon 按此前各项之和的数位选数，能取遍正整数吗？",
           "value": "判断每个正整数最终能否进入数列。每一步都能选到新项这一事实还不能确定值域。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The list at index zero is empty. The first term is one. The digit test first applies to the sum one at the second step. Zero may be a required digit, but neither a requested value nor a candidate may be zero. The question has no cutoff.",
+        "correspondence": {
+          "conclusion": "Every positive integer occurs at some positive index.",
+          "correspondence": "The prefix of length n is stored newest first. This preserves membership and sum. The head is the last term. Every tested prefix is nonempty, and its sum is positive. The decimal list is read by membership only, so order and repetitions are immaterial. The nonempty set of eligible positive integers has a least member. The default head at index zero cannot witness the conclusion.",
+          "definitions": "Both the index and the value sought are positive integers. Candidates range over all positive integers. Decimal digits are natural numbers from zero to nine.",
+          "hypotheses": "For a positive integer $x$, let $D(x)$ be the set of digits in its decimal expansion without leading zeros. Set $a(1)=1$. At each index $n\\ge2$ put\n$$S_n=\\sum_{1\\le i<n}a(i).$$\nTake $a(n)$ to be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ for which $D(S_n)\\subseteq D(k)$. Extra digits and repeated digits are allowed.",
+          "reviewer": "site-review-9zM7Y_am8eA0C0TAXdIMiOPEljtuEOvXl1u87lIvZoE",
+          "scope": "The list at index zero is empty. The first term is one. The digit test first applies to the sum one at the second step. Zero may be a required digit, but neither a requested value nor a candidate may be zero. The question has no cutoff.",
+          "source_statement": "In Shannon’s sequence formed by choosing the least unused positive integer containing every digit of the preceding sum, does each positive integer $m$ occur as $a(n)$ for some $n\\ge1$?"
+        },
+        "dependencies": "Natural numbers, finite lists, addition, membership, recursion, base ten digit lists and the infimum of a nonempty set of natural numbers.",
+        "domains": "Both the index and the value sought are positive integers. Candidates range over all positive integers. Decimal digits are natural numbers from zero to nine.",
+        "evidence": {
+          "audit_sha256": "4b354f66dab83aada2ce91c92882761ad91334344403d28b453e0ce46542eca7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b304fb6d820dd6d0a0c2cbc0e8e6cde46f1c0ec2d9c0b563ac57a7dbd7b3dc63"
+        },
+        "nonvacuity": "At every step after the seed, the sum is positive. Appending sufficiently many zeros to its decimal expansion produces an unused eligible positive integer, since the earlier list is finite.",
+        "preparer": "site-publication-8f5a07d97d5a6a60f9420416cc05e480f96db903",
+        "reviewer": "site-review-9zM7Y_am8eA0C0TAXdIMiOPEljtuEOvXl1u87lIvZoE",
+        "source_sha256": "1df989d0c12de6920dac2506f76996357e631ceeed4e197d54ae9a7d01356166",
+        "target_digest": "1236405c312e6ba5438e51c0c4a1f83400cd31741a916e2485ff374d975b1aa5"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A368347, revision ten, lines five and six, the selection rule and the question of eventual occurrence of all positive numbers.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon asked this in his December 2023 entry. His numerical observations concern the first fifty thousand terms.",
+        "revision": "8f5a07d97d5a6a60f9420416cc05e480f96db903",
+        "sha256": "1df989d0c12de6920dac2506f76996357e631ceeed4e197d54ae9a7d01356166"
+      },
+      "state": "ready",
+      "target_digest": "1236405c312e6ba5438e51c0c4a1f83400cd31741a916e2485ff374d975b1aa5"
     }
   }
 }
