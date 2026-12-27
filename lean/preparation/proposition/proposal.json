@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1) = 1",
+      "id": "seed",
+      "lean_fragment": "| 1 => [1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for n > 1",
+      "id": "step",
+      "lean_fragment": "| n + 2 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest positive integer",
+      "id": "least",
+      "lean_fragment": "sInf {k : ℕ | 1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has not yet appeared",
+      "id": "unused",
+      "lean_fragment": "k ∉ xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sum of all previous terms",
+      "id": "sum",
+      "lean_fragment": "shannonContains xs.sum k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains all the distinct digits",
+      "id": "digits",
+      "lean_fragment": "∀ d ∈ Nat.digits 10 s, d ∈ Nat.digits 10 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)",
+      "id": "insert",
+      "lean_fragment": "shannonChoice xs :: xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all positive numbers",
+      "id": "domain",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "eventually appear",
+      "id": "occurs",
+      "lean_fragment": "∃ n : ℕ, 1 ≤ n ∧ shannonDigitsTerm n = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8f5a07d97d5a6a60f9420416cc05e480f96db903",
+  "reading": {
+    "en": {
+      "contribution": "Decide whether every positive integer eventually enters the sequence. Indefinite continuation alone leaves the range unknown.",
+      "credit": "Scott R. Shannon asked this in his December 2023 entry. His numerical observations concern the first fifty thousand terms.",
+      "motivation": "The numbers one and two appear almost immediately. Three is still absent after fifty thousand steps. A larger integer can be chosen while a smaller one lacks a required digit.",
+      "statement": "In Shannon’s sequence formed by choosing the least unused positive integer containing every digit of the preceding sum, does each positive integer $m$ occur as $a(n)$ for some $n\\ge1$?",
+      "title": "Does Shannon’s sequence covering the digits of each preceding sum contain every positive integer?"
+    },
+    "zh": {
+      "contribution": "判断每个正整数最终能否进入数列。每一步都能选到新项这一事实还不能确定值域。",
+      "credit": "Scott R. Shannon 在 2023 年 12 月的条目中提出此问。他的数值观察限于前五万项。",
+      "motivation": "一和二很快就被选中，三在五万步后仍未出现。较小的数若缺少必需的数字，反而可能让较大的数先被选中。",
+      "statement": "Shannon 从 $1$ 开始，每步选取含有此前各项之和中所有不同数字的最小未用正整数。是否对每个正整数 $m$ 都存在整数 $n\\ge1$ 使得 $a(n)=m$？",
+      "title": "Shannon 按此前各项之和的数位选数，能取遍正整数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-053632-4F18-ShannonDigitSumContainmentCoverage",
+  "review_scope": {
+    "boundary_cases": "The list at index zero is empty. The first term is one. The digit test first applies to the sum one at the second step. Zero may be a required digit, but neither a requested value nor a candidate may be zero. The question has no cutoff.",
+    "correspondence": {
+      "conclusion": "Every positive integer occurs at some positive index.",
+      "correspondence": "The prefix of length n is stored newest first. This preserves membership and sum. The head is the last term. Every tested prefix is nonempty, and its sum is positive. The decimal list is read by membership only, so order and repetitions are immaterial. The nonempty set of eligible positive integers has a least member. The default head at index zero cannot witness the conclusion.",
+      "definitions": "Both the index and the value sought are positive integers. Candidates range over all positive integers. Decimal digits are natural numbers from zero to nine.",
+      "hypotheses": "For a positive integer $x$, let $D(x)$ be the set of digits in its decimal expansion without leading zeros. Set $a(1)=1$. At each index $n\\ge2$ put\n$$S_n=\\sum_{1\\le i<n}a(i).$$\nTake $a(n)$ to be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ for which $D(S_n)\\subseteq D(k)$. Extra digits and repeated digits are allowed.",
+      "reviewer": "site-review-9zM7Y_am8eA0C0TAXdIMiOPEljtuEOvXl1u87lIvZoE",
+      "scope": "The list at index zero is empty. The first term is one. The digit test first applies to the sum one at the second step. Zero may be a required digit, but neither a requested value nor a candidate may be zero. The question has no cutoff.",
+      "source_statement": "In Shannon’s sequence formed by choosing the least unused positive integer containing every digit of the preceding sum, does each positive integer $m$ occur as $a(n)$ for some $n\\ge1$?"
+    },
+    "dependencies": "Natural numbers, finite lists, addition, membership, recursion, base ten digit lists and the infimum of a nonempty set of natural numbers.",
+    "domains": "Both the index and the value sought are positive integers. Candidates range over all positive integers. Decimal digits are natural numbers from zero to nine.",
+    "nonvacuity": "At every step after the seed, the sum is positive. Appending sufficiently many zeros to its decimal expansion produces an unused eligible positive integer, since the earlier list is finite.",
+    "preparer": "site-publication-8f5a07d97d5a6a60f9420416cc05e480f96db903",
+    "reviewer": "site-review-9zM7Y_am8eA0C0TAXdIMiOPEljtuEOvXl1u87lIvZoE",
+    "source_sha256": "1df989d0c12de6920dac2506f76996357e631ceeed4e197d54ae9a7d01356166",
+    "target_digest": "1236405c312e6ba5438e51c0c4a1f83400cd31741a916e2485ff374d975b1aa5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "Scott R. Shannon, OEIS A368347, revision ten, lines five and six, the selection rule and the question of eventual occurrence of all positive numbers.",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon asked this in his December 2023 entry. His numerical observations concern the first fifty thousand terms.",
+    "revision": "8f5a07d97d5a6a60f9420416cc05e480f96db903",
+    "sha256": "1df989d0c12de6920dac2506f76996357e631ceeed4e197d54ae9a7d01356166"
+  },
+  "source_digest": "1df989d0c12de6920dac2506f76996357e631ceeed4e197d54ae9a7d01356166",
+  "sources": {
+    "README.md": {
+      "sha256": "1df989d0c12de6920dac2506f76996357e631ceeed4e197d54ae9a7d01356166"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Order.Lattice.Nat\n\ndef shannonContains (s k : ℕ) : Prop :=\n  ∀ d ∈ Nat.digits 10 s, d ∈ Nat.digits 10 k\n\nnoncomputable def shannonChoice (xs : List ℕ) : ℕ :=\n  sInf {k : ℕ | 1 ≤ k ∧ k ∉ xs ∧ shannonContains xs.sum k}\n\nnoncomputable def shannonDigitsPrefix : ℕ → List ℕ\n  | 0 => []\n  | 1 => [1]\n  | n + 2 =>\n    let xs := shannonDigitsPrefix (n + 1)\n    shannonChoice xs :: xs\n\nnoncomputable def shannonDigitsTerm (n : ℕ) : ℕ :=\n  (shannonDigitsPrefix n).headD 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ shannonDigitsTerm n = m\n",
+    "state": "preparing",
+    "target_digest": "1236405c312e6ba5438e51c0c4a1f83400cd31741a916e2485ff374d975b1aa5"
+  },
+  "target_id": "proposition"
+}
